@@ -1,0 +1,19 @@
+[package]
+name = "puls3-qbit"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.15", default-features = false }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.15", default-features = false }
+librqbit = { version = "8", default-features = false, features = ["rust-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
